@@ -1,3 +1,7 @@
+## 1.0.0-alpha.19
+
+* Aligned version with `adwaitter` and `libadwaitter` (`1.0.0-alpha.19`).
+
 ## 1.0.0-alpha.18
 
 * Aligned version with `adwaitter` and `libadwaitter` (`1.0.0-alpha.18`).

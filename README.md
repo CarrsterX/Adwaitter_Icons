@@ -43,3 +43,8 @@ const folder = AdwFullColorIcon(
 // Dynamic lookup by XDG icon name
 final mimeIcon = AdwFullColorIcons.byName('text-x-generic');
 ```
+
+## License
+
+- **Dart Package Code (`lib/`)**: Licensed under the **BSD 3-Clause License (`BSD-3-Clause`)**. See [`LICENSE`](LICENSE).
+- **GNOME Adwaita Icon Assets (`assets/fonts/AdwaitaIcons.ttf`, `assets/fullcolor/`)**: Upstream GNOME Adwaita Icon Theme assets remain licensed under **LGPL-3.0-or-later OR CC-BY-SA-3.0** (Copyright © GNOME Project / GNOME Design Team). See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for attribution requirements.

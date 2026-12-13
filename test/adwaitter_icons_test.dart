@@ -38,4 +38,28 @@ void main() {
     expect(image.width, 64);
     expect(image.height, 64);
   });
+
+  testWidgets(
+      'Symbolic and widget vector icons render without error',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(
+      const Directionality(
+        textDirection: TextDirection.ltr,
+        child: Row(
+          children: [
+            AdwViewDualIcon(size: 16),
+            AdwPreferencesLayoutIcon(size: 16),
+            AdwWidgetIcon(AdwWidgetIconType.splitView, size: 16),
+            AdwWidgetIcon(AdwWidgetIconType.toggleGroup, size: 16),
+            AdwWidgetIcon(AdwWidgetIconType.spinner, size: 16),
+            AdwWidgetIcon(AdwWidgetIconType.clockWorld, size: 16),
+          ],
+        ),
+      ),
+    );
+
+    expect(find.byType(AdwViewDualIcon), findsOneWidget);
+    expect(find.byType(AdwPreferencesLayoutIcon), findsOneWidget);
+    expect(find.byType(AdwWidgetIcon), findsNWidgets(4));
+  });
 }

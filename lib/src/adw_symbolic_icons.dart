@@ -1,24 +1,28 @@
 import 'package:flutter/widgets.dart';
 
+import 'adw_themed_icons.dart';
+
 /// Symbolic sidebar toggle / split-view icon matching GNOME's
 /// `sidebar-show-symbolic.svg` with a translucent inner sidebar pane.
 class AdwSidebarIcon extends StatelessWidget {
   final double? size;
   final Color? color;
   final bool isEnd;
+  final AdwIconMode mode;
 
   const AdwSidebarIcon({
     super.key,
     this.size,
     this.color,
     this.isEnd = false,
+    this.mode = AdwIconMode.auto,
   });
 
   @override
   Widget build(BuildContext context) {
     final iconTheme = IconTheme.of(context);
     final resolvedSize = size ?? iconTheme.size ?? 16.0;
-    final resolvedColor = color ?? iconTheme.color ?? const Color(0xFFFFFFFF);
+    final resolvedColor = resolveAdwIconColor(context, color: color, mode: mode);
 
     return SizedBox(
       width: resolvedSize,

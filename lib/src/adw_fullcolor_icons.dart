@@ -773,4 +773,90 @@ class AdwFullColorIcons {
 
   /// Resolves a full-color icon by its XDG name (e.g. `'text-x-generic'`).
   static AdwFullColorIconData? byName(String name) => all[name];
+
+  /// Resolves the appropriate full-color GNOME Adwaita icon for a file or
+  /// directory [name].
+  static AdwFullColorIconData forFileName(
+    String name, {
+    bool isDirectory = false,
+    bool isSymlink = false,
+  }) {
+    if (isDirectory) {
+      return switch (name.toLowerCase()) {
+        'documents' => folder_documents,
+        'downloads' || 'download' => folder_download,
+        'music' => folder_music,
+        'pictures' || 'dcim' => folder_pictures,
+        'videos' || 'movies' => folder_videos,
+        'projects' => folder_projects,
+        'templates' => folder_templates,
+        'public' => folder_publicshare,
+        'desktop' => user_desktop,
+        _ => folder,
+      };
+    }
+
+    if (isSymlink) {
+      return inode_symlink;
+    }
+
+    final dot = name.lastIndexOf('.');
+    final ext = dot == -1 ? '' : name.substring(dot + 1).toLowerCase();
+
+    return switch (ext) {
+      'png' ||
+      'jpg' ||
+      'jpeg' ||
+      'gif' ||
+      'webp' ||
+      'bmp' ||
+      'svg' ||
+      'ico' =>
+        image_x_generic,
+      'mp3' || 'flac' || 'ogg' || 'wav' || 'aac' || 'm4a' || 'opus' =>
+        audio_x_generic,
+      'mp4' || 'mkv' || 'webm' || 'mov' || 'avi' || 'flv' =>
+        video_x_generic,
+      'pdf' || 'doc' || 'docx' || 'odt' || 'rtf' => x_office_document,
+      'xls' || 'xlsx' || 'ods' || 'csv' => x_office_spreadsheet,
+      'ppt' || 'pptx' || 'odp' => x_office_presentation,
+      'zip' ||
+      'tar' ||
+      'gz' ||
+      'xz' ||
+      'bz2' ||
+      '7z' ||
+      'rar' ||
+      'zst' =>
+        package_x_generic,
+      'html' || 'htm' || 'xml' => text_html,
+      'sh' ||
+      'bash' ||
+      'py' ||
+      'dart' ||
+      'js' ||
+      'ts' ||
+      'c' ||
+      'cpp' ||
+      'h' ||
+      'rs' ||
+      'go' ||
+      'java' ||
+      'kt' =>
+        text_x_script,
+      'txt' ||
+      'md' ||
+      'json' ||
+      'yaml' ||
+      'yml' ||
+      'toml' ||
+      'ini' ||
+      'log' =>
+        text_x_generic,
+      'deb' || 'rpm' || 'flatpak' || 'apk' || 'exe' || 'appimage' =>
+        application_x_executable,
+      'ttf' || 'otf' || 'woff' || 'woff2' => font_x_generic,
+      _ => application_x_generic,
+    };
+  }
 }

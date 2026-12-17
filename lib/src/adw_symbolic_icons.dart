@@ -119,7 +119,7 @@ class AdwWindowNewIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final iconTheme = IconTheme.of(context);
     final resolvedSize = size ?? iconTheme.size ?? 16.0;
-    final resolvedColor = color ?? iconTheme.color ?? const Color(0xFFFFFFFF);
+    final resolvedColor = resolveAdwIconColor(context, color: color);
     return SizedBox(
       width: resolvedSize,
       height: resolvedSize,
@@ -204,7 +204,7 @@ class AdwViewGridIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final iconTheme = IconTheme.of(context);
     final resolvedSize = size ?? iconTheme.size ?? 16.0;
-    final resolvedColor = color ?? iconTheme.color ?? const Color(0xFFFFFFFF);
+    final resolvedColor = resolveAdwIconColor(context, color: color);
     return SizedBox(
       width: resolvedSize,
       height: resolvedSize,
@@ -260,7 +260,7 @@ class AdwTabNewIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final iconTheme = IconTheme.of(context);
     final resolvedSize = size ?? iconTheme.size ?? 16.0;
-    final resolvedColor = color ?? iconTheme.color ?? const Color(0xFFFFFFFF);
+    final resolvedColor = resolveAdwIconColor(context, color: color);
     return SizedBox(
       width: resolvedSize,
       height: resolvedSize,
@@ -333,7 +333,7 @@ class AdwAudioIndicatorIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final iconTheme = IconTheme.of(context);
     final resolvedSize = size ?? iconTheme.size ?? 16.0;
-    final resolvedColor = color ?? iconTheme.color ?? const Color(0xFFFFFFFF);
+    final resolvedColor = resolveAdwIconColor(context, color: color);
     return SizedBox(
       width: resolvedSize,
       height: resolvedSize,
@@ -409,7 +409,7 @@ class AdwSearchFolderIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final iconTheme = IconTheme.of(context);
     final resolvedSize = size ?? iconTheme.size ?? 19.0;
-    final resolvedColor = color ?? iconTheme.color ?? const Color(0xFFFFFFFF);
+    final resolvedColor = resolveAdwIconColor(context, color: color);
     return SizedBox(
       width: resolvedSize,
       height: resolvedSize,
@@ -478,7 +478,7 @@ class AdwViewDualIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final iconTheme = IconTheme.of(context);
     final resolvedSize = size ?? iconTheme.size ?? 16.0;
-    final resolvedColor = color ?? iconTheme.color ?? const Color(0xFFFFFFFF);
+    final resolvedColor = resolveAdwIconColor(context, color: color);
     final resolvedInner =
         innerLineColor ?? resolvedColor.withValues(alpha: 0.45);
     return SizedBox(
@@ -566,7 +566,7 @@ class AdwPreferencesLayoutIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final iconTheme = IconTheme.of(context);
     final resolvedSize = size ?? iconTheme.size ?? 16.0;
-    final resolvedColor = color ?? iconTheme.color ?? const Color(0xFFFFFFFF);
+    final resolvedColor = resolveAdwIconColor(context, color: color);
     return SizedBox(
       width: resolvedSize,
       height: resolvedSize,

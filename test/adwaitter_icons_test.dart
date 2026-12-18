@@ -18,7 +18,8 @@ void main() {
     expect(find.byType(Icon), findsOneWidget);
   });
 
-  testWidgets('AdwFullColorIcons exposes asset paths and AdwFullColorIcon renders',
+  testWidgets(
+      'AdwFullColorIcons exposes asset paths and AdwFullColorIcon renders',
       (WidgetTester tester) async {
     expect(AdwFullColorIcons.text_x_generic.assetPath,
         contains('assets/fullcolor/'));
@@ -39,8 +40,7 @@ void main() {
     expect(image.height, 64);
   });
 
-  testWidgets(
-      'Symbolic and widget vector icons render without error',
+  testWidgets('Symbolic and widget vector icons render without error',
       (WidgetTester tester) async {
     await tester.pumpWidget(
       const Directionality(

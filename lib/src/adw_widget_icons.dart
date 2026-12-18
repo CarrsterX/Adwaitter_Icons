@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import 'adw_symbolic_icons.dart';
+import 'adw_themed_icons.dart';
 
 enum AdwWidgetIconType {
   navigationView,
@@ -46,7 +47,7 @@ class AdwWidgetIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final iconTheme = IconTheme.of(context);
     final resolvedSize = size ?? iconTheme.size ?? 16.0;
-    final resolvedColor = color ?? iconTheme.color ?? const Color(0xFFFFFFFF);
+    final resolvedColor = resolveAdwIconColor(context, color: color);
 
     if (type == AdwWidgetIconType.splitView) {
       return AdwSidebarIcon(

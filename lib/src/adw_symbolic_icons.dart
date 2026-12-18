@@ -22,7 +22,8 @@ class AdwSidebarIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final iconTheme = IconTheme.of(context);
     final resolvedSize = size ?? iconTheme.size ?? 16.0;
-    final resolvedColor = resolveAdwIconColor(context, color: color, mode: mode);
+    final resolvedColor =
+        resolveAdwIconColor(context, color: color, mode: mode);
 
     return SizedBox(
       width: resolvedSize,

@@ -186,7 +186,8 @@ class AdwFullColorIcons {
 
   /// Full-color `drive-removable-media` icon (`devices` category).
   // ignore: constant_identifier_names
-  static const AdwFullColorIconData drive_removable_media = AdwFullColorIconData(
+  static const AdwFullColorIconData drive_removable_media =
+      AdwFullColorIconData(
     name: 'drive-removable-media',
     category: 'devices',
     assetPath: 'assets/fullcolor/devices/drive-removable-media.png',
@@ -306,7 +307,8 @@ class AdwFullColorIcons {
 
   /// Full-color `application-certificate` icon (`mimetypes` category).
   // ignore: constant_identifier_names
-  static const AdwFullColorIconData application_certificate = AdwFullColorIconData(
+  static const AdwFullColorIconData application_certificate =
+      AdwFullColorIconData(
     name: 'application-certificate',
     category: 'mimetypes',
     assetPath: 'assets/fullcolor/mimetypes/application-certificate.png',
@@ -322,7 +324,8 @@ class AdwFullColorIcons {
 
   /// Full-color `application-x-executable` icon (`mimetypes` category).
   // ignore: constant_identifier_names
-  static const AdwFullColorIconData application_x_executable = AdwFullColorIconData(
+  static const AdwFullColorIconData application_x_executable =
+      AdwFullColorIconData(
     name: 'application-x-executable',
     category: 'mimetypes',
     assetPath: 'assets/fullcolor/mimetypes/application-x-executable.png',
@@ -330,7 +333,8 @@ class AdwFullColorIcons {
 
   /// Full-color `application-x-firmware` icon (`mimetypes` category).
   // ignore: constant_identifier_names
-  static const AdwFullColorIconData application_x_firmware = AdwFullColorIconData(
+  static const AdwFullColorIconData application_x_firmware =
+      AdwFullColorIconData(
     name: 'application-x-firmware',
     category: 'mimetypes',
     assetPath: 'assets/fullcolor/mimetypes/application-x-firmware.png',
@@ -338,7 +342,8 @@ class AdwFullColorIcons {
 
   /// Full-color `application-x-generic` icon (`mimetypes` category).
   // ignore: constant_identifier_names
-  static const AdwFullColorIconData application_x_generic = AdwFullColorIconData(
+  static const AdwFullColorIconData application_x_generic =
+      AdwFullColorIconData(
     name: 'application-x-generic',
     category: 'mimetypes',
     assetPath: 'assets/fullcolor/mimetypes/application-x-generic.png',
@@ -346,7 +351,8 @@ class AdwFullColorIcons {
 
   /// Full-color `application-x-sharedlib` icon (`mimetypes` category).
   // ignore: constant_identifier_names
-  static const AdwFullColorIconData application_x_sharedlib = AdwFullColorIconData(
+  static const AdwFullColorIconData application_x_sharedlib =
+      AdwFullColorIconData(
     name: 'application-x-sharedlib',
     category: 'mimetypes',
     assetPath: 'assets/fullcolor/mimetypes/application-x-sharedlib.png',
@@ -458,7 +464,8 @@ class AdwFullColorIcons {
 
   /// Full-color `x-office-document-template` icon (`mimetypes` category).
   // ignore: constant_identifier_names
-  static const AdwFullColorIconData x_office_document_template = AdwFullColorIconData(
+  static const AdwFullColorIconData x_office_document_template =
+      AdwFullColorIconData(
     name: 'x-office-document-template',
     category: 'mimetypes',
     assetPath: 'assets/fullcolor/mimetypes/x-office-document-template.png',
@@ -482,7 +489,8 @@ class AdwFullColorIcons {
 
   /// Full-color `x-office-presentation-template` icon (`mimetypes` category).
   // ignore: constant_identifier_names
-  static const AdwFullColorIconData x_office_presentation_template = AdwFullColorIconData(
+  static const AdwFullColorIconData x_office_presentation_template =
+      AdwFullColorIconData(
     name: 'x-office-presentation-template',
     category: 'mimetypes',
     assetPath: 'assets/fullcolor/mimetypes/x-office-presentation-template.png',
@@ -490,7 +498,8 @@ class AdwFullColorIcons {
 
   /// Full-color `x-office-presentation` icon (`mimetypes` category).
   // ignore: constant_identifier_names
-  static const AdwFullColorIconData x_office_presentation = AdwFullColorIconData(
+  static const AdwFullColorIconData x_office_presentation =
+      AdwFullColorIconData(
     name: 'x-office-presentation',
     category: 'mimetypes',
     assetPath: 'assets/fullcolor/mimetypes/x-office-presentation.png',
@@ -498,7 +507,8 @@ class AdwFullColorIcons {
 
   /// Full-color `x-office-spreadsheet-template` icon (`mimetypes` category).
   // ignore: constant_identifier_names
-  static const AdwFullColorIconData x_office_spreadsheet_template = AdwFullColorIconData(
+  static const AdwFullColorIconData x_office_spreadsheet_template =
+      AdwFullColorIconData(
     name: 'x-office-spreadsheet-template',
     category: 'mimetypes',
     assetPath: 'assets/fullcolor/mimetypes/x-office-spreadsheet-template.png',
@@ -697,7 +707,8 @@ class AdwFullColorIcons {
   );
 
   /// Lookup map of all full-color icons indexed by XDG icon name.
-  static const Map<String, AdwFullColorIconData> all = <String, AdwFullColorIconData>{
+  static const Map<String, AdwFullColorIconData> all =
+      <String, AdwFullColorIconData>{
     'audio-headphones': audio_headphones,
     'audio-headset': audio_headset,
     'camera-web': camera_web,
@@ -813,10 +824,15 @@ class AdwFullColorIcons {
       'svg' ||
       'ico' =>
         image_x_generic,
-      'mp3' || 'flac' || 'ogg' || 'wav' || 'aac' || 'm4a' || 'opus' =>
+      'mp3' ||
+      'flac' ||
+      'ogg' ||
+      'wav' ||
+      'aac' ||
+      'm4a' ||
+      'opus' =>
         audio_x_generic,
-      'mp4' || 'mkv' || 'webm' || 'mov' || 'avi' || 'flv' =>
-        video_x_generic,
+      'mp4' || 'mkv' || 'webm' || 'mov' || 'avi' || 'flv' => video_x_generic,
       'pdf' || 'doc' || 'docx' || 'odt' || 'rtf' => x_office_document,
       'xls' || 'xlsx' || 'ods' || 'csv' => x_office_spreadsheet,
       'ppt' || 'pptx' || 'odp' => x_office_presentation,
@@ -853,7 +869,12 @@ class AdwFullColorIcons {
       'ini' ||
       'log' =>
         text_x_generic,
-      'deb' || 'rpm' || 'flatpak' || 'apk' || 'exe' || 'appimage' =>
+      'deb' ||
+      'rpm' ||
+      'flatpak' ||
+      'apk' ||
+      'exe' ||
+      'appimage' =>
         application_x_executable,
       'ttf' || 'otf' || 'woff' || 'woff2' => font_x_generic,
       _ => application_x_generic,

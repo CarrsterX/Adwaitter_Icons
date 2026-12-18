@@ -24,7 +24,8 @@ void main() {
     expect(icons[1].color, AdwIconColors.darkForeground);
   });
 
-  testWidgets('AdwIcon auto resolves from IconTheme and MediaQuery brightness', (
+  testWidgets('AdwIcon auto resolves from IconTheme and MediaQuery brightness',
+      (
     tester,
   ) async {
     await tester.pumpWidget(

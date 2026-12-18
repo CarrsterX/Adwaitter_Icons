@@ -1,3 +1,8 @@
+## 1.0.0-alpha.25
+
+- Fixed symbolic icon fallback colors in `AdwWidgetIcon` and `adw_symbolic_icons.dart` to use `resolveAdwIconColor(context)`.
+- Added `AdwFullColorIcons.forFileName(...)` to resolve XDG folders, symlinks, and common file extensions.
+
 ## 1.0.0-alpha.24
 
 - Version bump to align with `adwaitter` and `libadwaitter` `1.0.0-alpha.24`.

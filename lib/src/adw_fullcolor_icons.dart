@@ -794,15 +794,25 @@ class AdwFullColorIcons {
   }) {
     if (isDirectory) {
       return switch (name.toLowerCase()) {
-        'documents' => folder_documents,
-        'downloads' || 'download' => folder_download,
-        'music' => folder_music,
-        'pictures' || 'dcim' => folder_pictures,
-        'videos' || 'movies' => folder_videos,
-        'projects' => folder_projects,
-        'templates' => folder_templates,
-        'public' => folder_publicshare,
-        'desktop' => user_desktop,
+        'documents' || 'documentos' => folder_documents,
+        'downloads' || 'download' || 'descargas' => folder_download,
+        'music' || 'musica' || 'música' => folder_music,
+        'pictures' ||
+        'dcim' ||
+        'imagenes' ||
+        'imágenes' ||
+        'fotos' =>
+          folder_pictures,
+        'videos' ||
+        'vídeos' ||
+        'movies' ||
+        'peliculas' ||
+        'películas' =>
+          folder_videos,
+        'projects' || 'proyectos' => folder_projects,
+        'templates' || 'plantillas' => folder_templates,
+        'public' || 'publico' || 'público' => folder_publicshare,
+        'desktop' || 'escritorio' => user_desktop,
         _ => folder,
       };
     }

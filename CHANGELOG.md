@@ -1,3 +1,7 @@
+## 1.0.0-alpha.28
+
+- Added Spanish folder name recognition (with and without accents) in `AdwFullColorIcons.forFileName(...)` (`documentos`, `descargas`, `musica`/`música`, `imagenes`/`imágenes`/`fotos`, `videos`/`vídeos`/`peliculas`/`películas`, `proyectos`, `plantillas`, `publico`/`público`, `escritorio`).
+
 ## 1.0.0-alpha.27
 
 - Version bump to align with `adwaitter` and `libadwaitter` `1.0.0-alpha.27`.

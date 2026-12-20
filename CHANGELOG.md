@@ -1,3 +1,7 @@
+## 1.0.0-alpha.26
+
+- Version bump to align with `adwaitter` and `libadwaitter` `1.0.0-alpha.26`.
+
 ## 1.0.0-alpha.25
 
 - Fixed symbolic icon fallback colors in `AdwWidgetIcon` and `adw_symbolic_icons.dart` to use `resolveAdwIconColor(context)`.

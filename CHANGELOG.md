@@ -1,3 +1,7 @@
+## 1.0.0-alpha.27
+
+- Version bump to align with `adwaitter` and `libadwaitter` `1.0.0-alpha.27`.
+
 ## 1.0.0-alpha.26
 
 - Version bump to align with `adwaitter` and `libadwaitter` `1.0.0-alpha.26`.

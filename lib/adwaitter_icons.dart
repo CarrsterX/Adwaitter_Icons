@@ -28,6 +28,7 @@ library adwaitter_icons;
 import 'package:flutter/widgets.dart';
 
 export 'src/adw_fullcolor_icons.dart';
+export 'src/adw_icon_names.dart';
 export 'src/adw_symbolic_icons.dart';
 export 'src/adw_themed_icons.dart';
 export 'src/adw_widget_icons.dart';

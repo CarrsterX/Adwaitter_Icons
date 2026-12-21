@@ -1,5 +1,20 @@
 import 'package:flutter/widgets.dart';
 
+import 'adw_icon_names.dart';
+
+/// Optional hook allowing host packages (such as `libadwaitter`) to resolve
+/// symbolic [AdwIcon] widgets from the operating system icon theme instead of
+/// the bundled `AdwaitaIcons` font.
+///
+/// Returning `null` falls back to rendering the bundled `AdwaitaIcons` glyph.
+typedef AdwIconResolver = Widget? Function(
+  BuildContext context,
+  String iconName, {
+  double? size,
+  Color? color,
+  required Widget fallback,
+});
+
 /// Appearance mode for symbolic Adwaita icons.
 enum AdwIconMode {
   /// Automatically resolves from the nearest [IconTheme], falling back to
@@ -49,6 +64,10 @@ Color resolveAdwIconColor(
 /// Theme-aware symbolic Adwaita [Icon] wrapper with explicit [AdwIcon.light],
 /// [AdwIcon.dark], and automatic [AdwIcon] constructors.
 class AdwIcon extends StatelessWidget {
+  /// Optional global resolver for delegating symbolic icons to a host OS icon
+  /// theme bridge (e.g. `AdwSystemIcon` on Linux and Windows).
+  static AdwIconResolver? systemResolver;
+
   final IconData icon;
   final double? size;
   final Color? color;
@@ -96,6 +115,7 @@ class AdwIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final resolvedSize = size ?? IconTheme.of(context).size;
     final resolvedColor = resolveAdwIconColor(
       context,
       color: color,
@@ -103,12 +123,29 @@ class AdwIcon extends StatelessWidget {
       lightColor: lightColor,
       darkColor: darkColor,
     );
-    return Icon(
+    final fallback = Icon(
       icon,
-      size: size ?? IconTheme.of(context).size,
+      size: resolvedSize,
       color: resolvedColor,
       semanticLabel: semanticLabel,
       textDirection: textDirection,
     );
+    final resolver = systemResolver;
+    if (resolver != null) {
+      final iconName = adwIconNameOf(icon);
+      if (iconName != null) {
+        final resolved = resolver(
+          context,
+          iconName,
+          size: resolvedSize,
+          color: resolvedColor,
+          fallback: fallback,
+        );
+        if (resolved != null) {
+          return resolved;
+        }
+      }
+    }
+    return fallback;
   }
 }

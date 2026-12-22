@@ -25,7 +25,7 @@ class AdwSidebarIcon extends StatelessWidget {
     final resolvedColor =
         resolveAdwIconColor(context, color: color, mode: mode);
 
-    return SizedBox(
+    final fallback = SizedBox(
       width: resolvedSize,
       height: resolvedSize,
       child: CustomPaint(
@@ -35,6 +35,20 @@ class AdwSidebarIcon extends StatelessWidget {
         ),
       ),
     );
+    final resolver = AdwIcon.systemResolver;
+    if (resolver != null) {
+      final resolved = resolver(
+        context,
+        isEnd ? 'sidebar-show-right-symbolic' : 'sidebar-show-symbolic',
+        size: resolvedSize,
+        color: resolvedColor,
+        fallback: fallback,
+      );
+      if (resolved != null) {
+        return resolved;
+      }
+    }
+    return fallback;
   }
 }
 
@@ -206,13 +220,27 @@ class AdwViewGridIcon extends StatelessWidget {
     final iconTheme = IconTheme.of(context);
     final resolvedSize = size ?? iconTheme.size ?? 16.0;
     final resolvedColor = resolveAdwIconColor(context, color: color);
-    return SizedBox(
+    final fallback = SizedBox(
       width: resolvedSize,
       height: resolvedSize,
       child: CustomPaint(
         painter: _AdwViewGridIconPainter(color: resolvedColor),
       ),
     );
+    final resolver = AdwIcon.systemResolver;
+    if (resolver != null) {
+      final resolved = resolver(
+        context,
+        'view-grid-symbolic',
+        size: resolvedSize,
+        color: resolvedColor,
+        fallback: fallback,
+      );
+      if (resolved != null) {
+        return resolved;
+      }
+    }
+    return fallback;
   }
 }
 

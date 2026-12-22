@@ -1,3 +1,7 @@
+## 1.0.0-alpha.29
+
+- Added XDG symbolic icon reverse lookup map (`adw_icon_names.dart`) and global `AdwIcon.systemResolver` hook for optional host OS icon-theme integration.
+
 ## 1.0.0-alpha.28
 
 - Added Spanish folder name recognition (with and without accents) in `AdwFullColorIcons.forFileName(...)` (`documentos`, `descargas`, `musica`/`música`, `imagenes`/`imágenes`/`fotos`, `videos`/`vídeos`/`peliculas`/`películas`, `proyectos`, `plantillas`, `publico`/`público`, `escritorio`).

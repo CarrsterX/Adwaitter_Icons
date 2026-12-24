@@ -1,3 +1,8 @@
+## 1.0.0-alpha.30
+
+- Removed demo-specific `adw_widget_icons.dart` (moved to `example/lib/demo_icons.dart` as `DemoWidgetIcon`/`DemoIconType`).
+- Removed experimental `adw_icon_names.dart` and `AdwIcon.systemResolver` hook to keep `adwaitter_icons` focused on upstream Adwaita icons.
+
 ## 1.0.0-alpha.29
 
 - Added XDG symbolic icon reverse lookup map (`adw_icon_names.dart`) and global `AdwIcon.systemResolver` hook for optional host OS icon-theme integration.

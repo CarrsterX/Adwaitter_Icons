@@ -103,7 +103,6 @@ import 'package:flutter/widgets.dart';
 
 export 'src/adw_fullcolor_icons.dart';
 export 'src/adw_symbolic_icons.dart';
-export 'src/adw_widget_icons.dart';
 
 /// Official GNOME Adwaita symbolic icon suite for Flutter.
 ///

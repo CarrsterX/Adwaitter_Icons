@@ -40,7 +40,7 @@ void main() {
     expect(image.height, 64);
   });
 
-  testWidgets('Symbolic and widget vector icons render without error',
+  testWidgets('Symbolic vector icons render without error',
       (WidgetTester tester) async {
     await tester.pumpWidget(
       const Directionality(
@@ -49,10 +49,8 @@ void main() {
           children: [
             AdwViewDualIcon(size: 16),
             AdwPreferencesLayoutIcon(size: 16),
-            AdwWidgetIcon(AdwWidgetIconType.splitView, size: 16),
-            AdwWidgetIcon(AdwWidgetIconType.toggleGroup, size: 16),
-            AdwWidgetIcon(AdwWidgetIconType.spinner, size: 16),
-            AdwWidgetIcon(AdwWidgetIconType.clockWorld, size: 16),
+            AdwSidebarIcon(size: 16),
+            AdwViewGridIcon(size: 16),
           ],
         ),
       ),
@@ -60,6 +58,7 @@ void main() {
 
     expect(find.byType(AdwViewDualIcon), findsOneWidget);
     expect(find.byType(AdwPreferencesLayoutIcon), findsOneWidget);
-    expect(find.byType(AdwWidgetIcon), findsNWidgets(4));
+    expect(find.byType(AdwSidebarIcon), findsOneWidget);
+    expect(find.byType(AdwViewGridIcon), findsOneWidget);
   });
 }
